@@ -1,0 +1,50 @@
+schema: '2.0'
+stages:
+  clean:
+    cmd: uv run python scripts/clean.py
+    deps:
+    - path: data/raw/events.csv
+      hash: md5
+      md5: 431ff8b1e99f6c5ac0a423d9e37ac2a9
+      size: 73240
+    - path: scripts/clean.py
+      hash: md5
+      md5: fb5dd78cdbb0d962969b3f2600b9d57e
+      size: 805
+    outs:
+    - path: data/clean/events.csv
+      hash: md5
+      md5: f077fe0757eb849f278214069e4c894f
+      size: 10106
+  transform:
+    cmd: uv run python scripts/transform.py
+    deps:
+    - path: data/clean/events.csv
+      hash: md5
+      md5: f077fe0757eb849f278214069e4c894f
+      size: 10106
+    - path: scripts/transform.py
+      hash: md5
+      md5: 3652befd9c10c9b039d05203294ff1d5
+      size: 491
+    outs:
+    - path: data/transformed/events.csv
+      hash: md5
+      md5: e5ed4d93e954867e52fe4466969607ad
+      size: 13037
+  features:
+    cmd: uv run python scripts/features.py
+    deps:
+    - path: data/transformed/events.csv
+      hash: md5
+      md5: e5ed4d93e954867e52fe4466969607ad
+      size: 13037
+    - path: scripts/features.py
+      hash: md5
+      md5: 9e1ebc4d4403bbcd2d9988462ee6d4ff
+      size: 507
+    outs:
+    - path: data/features/events.csv
+      hash: md5
+      md5: 5b805e60b2f98a1311fc977cad6843a0
+      size: 19050
